@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>QR Poster - Aniket Sainik School App</title>
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+  <script src="https://cdn.jsdelivr.net/npm/qrcode@1.5.4/build/qrcode.min.js"></script>
+  <style>
+    @media print {
+      .no-print { display: none !important; }
+      body { background: #ffffff !important; }
+      .poster { box-shadow: none !important; border: 2px solid #0c2340 !important; }
+    }
+  </style>
+</head>
+<body class="bg-slate-200 min-h-screen flex flex-col items-center justify-center p-4 sm:p-8 font-sans">
+
+  <!-- Action Toolbar -->
+  <div class="no-print mb-6 flex flex-wrap items-center justify-center gap-3">
+    <button
+      id="downloadPngBtn"
+      type="button"
+      class="px-5 py-2.5 rounded-xl bg-sky-950 hover:bg-sky-900 text-amber-400 font-bold text-sm shadow transition-colors"
+    >
+      ⬇ Download QR Code (.png)
+    </button>
+    <button
+      type="button"
+      onclick="window.print()"
+      class="px-5 py-2.5 rounded-xl bg-emerald-700 hover:bg-emerald-600 text-white font-bold text-sm shadow transition-colors"
+    >
+      🖨️ Print Poster / Save PDF
+    </button>
+    <a
+      href="app.html"
+      class="px-5 py-2.5 rounded-xl bg-white hover:bg-slate-100 text-slate-800 font-semibold text-sm shadow transition-colors"
+    >
+      ← Back
+    </a>
+  </div>
+
+  <!-- Printable Poster Card -->
+  <div class="poster bg-white rounded-3xl shadow-2xl max-w-md w-full overflow-hidden border-4 border-sky-950 text-center">
+    <div class="bg-sky-950 text-white px-6 py-6 space-y-2">
+      <img src="photo/schoollogo.jpeg" alt="Aniket Sainik School Logo" class="w-20 h-20 rounded-full object-cover mx-auto border-4 border-amber-400 shadow-lg" />
+      <h1 class="text-xl font-extrabold text-amber-400 tracking-wide pt-1">ANIKET SAINIK SCHOOL</h1>
+      <p class="text-xs text-slate-200">Sakharkherda, Sindkhed Raja, Buldhana</p>
+    </div>
+
+    <div class="px-6 py-7 space-y-4">
+      <div class="inline-block bg-red-600 text-white text-xs font-bold px-4 py-1 rounded-full">
+        OFFICIAL ANDROID APP
+      </div>
+      <h2 class="text-lg font-bold text-sky-950">Scan to Download Our School App</h2>
+
+      <div class="inline-block p-3 rounded-2xl border-2 border-sky-900 bg-white shadow-inner">
+        <canvas id="posterQrCanvas" width="260" height="260"></canvas>
+      </div>
+
+      <p class="text-xs text-slate-600 leading-relaxed">
+        Open your phone camera or Google Lens and scan this QR code to download the Aniket Sainik School app.
+      </p>
+
+      <div class="text-[11px] font-mono text-sky-900 bg-slate-100 rounded-lg py-2 px-3 break-all">
+        https://aniketsainikschool.github.io/app.html
+      </div>
+    </div>
+
+    <div class="bg-amber-400 text-slate-950 py-3 px-4 text-xs font-bold">
+      Decorum • Discipline • Development &nbsp;|&nbsp; 📞 +91-8237372626
+    </div>
+  </div>
+
+  <script>
+    const TARGET_URL = 'https://aniketsainikschool.github.io/app.html';
+    const canvas = document.getElementById('posterQrCanvas');
+
+    if (window.QRCode) {
+      QRCode.toCanvas(canvas, TARGET_URL, {
+        width: 260,
+        margin: 2,
+        color: {
+          dark: '#0c2340',
+          light: '#ffffff'
+        }
+      });
+    }
+
+    document.getElementById('downloadPngBtn').addEventListener('click', () => {
+      const link = document.createElement('a');
+      link.download = 'Aniket-Sainik-School-QR.png';
+      link.href = canvas.toDataURL('image/png');
+      link.click();
+    });
+  </script>
+</body>
+</html>

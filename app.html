@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Download App - Aniket Sainik School</title>
+  <meta name="description" content="Download the official Aniket Sainik School Android mobile app (.apk) for Sakharkherda, Buldhana." />
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+  <script src="https://cdn.jsdelivr.net/npm/qrcode@1.5.4/build/qrcode.min.js"></script>
+</head>
+<body class="bg-slate-950 text-slate-100 min-h-screen flex flex-col justify-between font-sans antialiased">
+
+  <header class="bg-slate-900 border-b border-slate-800">
+    <div class="max-w-4xl mx-auto px-4 py-3 flex items-center justify-between">
+      <a href="index.html" class="flex items-center gap-3">
+        <img src="photo/schoollogo.jpeg" alt="Aniket Sainik School Logo" class="w-10 h-10 rounded-full object-cover border-2 border-amber-400" />
+        <div>
+          <div class="text-amber-400 font-bold text-sm sm:text-base">ANIKET SAINIK SCHOOL</div>
+          <div class="text-[11px] text-slate-300">Sakharkherda, Buldhana</div>
+        </div>
+      </a>
+      <a href="index.html" class="text-xs sm:text-sm font-semibold text-amber-300 hover:text-amber-200">
+        ← Back to Website
+      </a>
+    </div>
+  </header>
+
+  <main class="max-w-4xl mx-auto px-4 py-10 sm:py-14 w-full">
+    <div class="bg-white text-slate-800 rounded-2xl shadow-2xl overflow-hidden grid md:grid-cols-2">
+      <!-- Left: Download Action -->
+      <div class="p-6 sm:p-8 flex flex-col justify-center space-y-5">
+        <span class="inline-block w-fit px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 text-xs font-bold">
+          OFFICIAL ANDROID APP • v1.0
+        </span>
+        <h1 class="text-2xl sm:text-3xl font-extrabold text-sky-950 leading-tight">
+          Aniket Sainik School Mobile App
+        </h1>
+        <p class="text-sm text-slate-600 leading-relaxed">
+          Access school updates, admissions, academics, gallery, faculty details, and quick calling directly from your Android phone.
+        </p>
+
+        <a
+          href="Aniket-Sainik-School.apk"
+          download="Aniket-Sainik-School.apk"
+          class="inline-flex items-center justify-center gap-2 bg-sky-950 hover:bg-sky-900 text-amber-400 font-bold text-base px-6 py-4 rounded-xl shadow-lg transition-colors text-center"
+        >
+          📲 Download Android App (.apk)
+        </a>
+
+        <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 text-xs text-slate-700 space-y-1.5">
+          <div class="font-bold text-sky-950">How to Install on Android:</div>
+          <p><b>1.</b> Tap <b>Download Android App (.apk)</b> above.</p>
+          <p><b>2.</b> Open the downloaded <b>Aniket-Sainik-School.apk</b> file.</p>
+          <p><b>3.</b> If asked, tap <b>Settings → Allow from this source</b>, then tap <b>Install</b>.</p>
+        </div>
+      </div>
+
+      <!-- Right: QR Code -->
+      <div class="bg-sky-950 text-white p-6 sm:p-8 flex flex-col items-center justify-center text-center space-y-4">
+        <div class="text-amber-400 font-bold text-sm uppercase tracking-wider">
+          Scan QR Code With Phone
+        </div>
+        <div class="bg-white p-4 rounded-2xl shadow-xl">
+          <canvas id="appQrCanvas" width="220" height="220" aria-label="QR Code to download Aniket Sainik School App"></canvas>
+        </div>
+        <p class="text-xs text-slate-300 max-w-xs">
+          Point your phone camera or Google Lens at this QR code to open the download page on mobile.
+        </p>
+        <div class="flex flex-wrap justify-center gap-2 pt-1">
+          <button
+            id="downloadQrBtn"
+            type="button"
+            class="px-4 py-2 rounded-lg bg-amber-400 hover:bg-amber-300 text-slate-950 text-xs font-bold transition-colors"
+          >
+            ⬇ Save QR Image
+          </button>
+          <a
+            href="qr-poster.html"
+            class="px-4 py-2 rounded-lg bg-white/10 hover:bg-white/20 border border-white/25 text-white text-xs font-semibold transition-colors"
+          >
+            🖨️ Printable QR Poster
+          </a>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="text-center py-4 text-xs text-slate-400 border-t border-slate-900">
+    © 2026 Aniket Sainik School • Decorum • Discipline • Development
+  </footer>
+
+  <script>
+    const TARGET_URL = 'https://aniketsainikschool.github.io/app.html';
+    const canvas = document.getElementById('appQrCanvas');
+
+    if (window.QRCode) {
+      QRCode.toCanvas(canvas, TARGET_URL, {
+        width: 220,
+        margin: 1,
+        color: {
+          dark: '#0c2340',
+          light: '#ffffff'
+        }
+      });
+    }
+
+    document.getElementById('downloadQrBtn').addEventListener('click', () => {
+      const link = document.createElement('a');
+      link.download = 'Aniket-Sainik-School-App-QR.png';
+      link.href = canvas.toDataURL('image/png');
+      link.click();
+    });
+  </script>
+</body>
+</html>
