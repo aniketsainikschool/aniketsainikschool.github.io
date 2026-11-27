@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>QR Poster - Aniket Sainik School App</title>
   <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
-  <script src="https://cdn.jsdelivr.net/npm/qrcode@1.5.4/build/qrcode.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
   <style>
     @media print {
       .no-print { display: none !important; }
@@ -55,7 +55,7 @@
       <h2 class="text-lg font-bold text-sky-950">Scan to Download Our School App</h2>
 
       <div class="inline-block p-3 rounded-2xl border-2 border-sky-900 bg-white shadow-inner">
-        <canvas id="posterQrCanvas" width="260" height="260"></canvas>
+        <div id="posterQrBox" class="w-[260px] h-[260px] flex items-center justify-center"></div>
       </div>
 
       <p class="text-xs text-slate-600 leading-relaxed">
@@ -74,23 +74,34 @@
 
   <script>
     const TARGET_URL = 'https://aniketsainikschool.github.io/app.html';
-    const canvas = document.getElementById('posterQrCanvas');
+    const qrBox = document.getElementById('posterQrBox');
 
     if (window.QRCode) {
-      QRCode.toCanvas(canvas, TARGET_URL, {
+      new QRCode(qrBox, {
+        text: TARGET_URL,
         width: 260,
-        margin: 2,
-        color: {
-          dark: '#0c2340',
-          light: '#ffffff'
-        }
+        height: 260,
+        colorDark: '#0c2340',
+        colorLight: '#ffffff',
+        correctLevel: QRCode.CorrectLevel.H
       });
+    } else {
+      const img = document.createElement('img');
+      img.src = 'https://api.qrserver.com/v1/create-qr-code/?size=260x260&color=0c2340&data=' + encodeURIComponent(TARGET_URL);
+      img.alt = 'QR Code to download Aniket Sainik School App';
+      img.width = 260;
+      img.height = 260;
+      qrBox.appendChild(img);
     }
 
     document.getElementById('downloadPngBtn').addEventListener('click', () => {
+      const canvas = qrBox.querySelector('canvas');
+      const img = qrBox.querySelector('img');
+      const dataUrl = canvas ? canvas.toDataURL('image/png') : (img ? img.src : '');
+      if (!dataUrl) return;
       const link = document.createElement('a');
       link.download = 'Aniket-Sainik-School-QR.png';
-      link.href = canvas.toDataURL('image/png');
+      link.href = dataUrl;
       link.click();
     });
   </script>
