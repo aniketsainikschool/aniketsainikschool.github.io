@@ -1,4 +1,4 @@
-const CACHE_NAME = 'aniket-sainik-v1';
+const CACHE_NAME = 'aniket-sainik-v2';
 const APP_SHELL = [
   './',
   './index.html',
@@ -7,7 +7,9 @@ const APP_SHELL = [
   './photo/schoollogo.jpeg',
   './photo/schoolimage.jpeg',
   './photo/icon-192.png',
-  './photo/icon-512.png'
+  './photo/icon-512.png',
+  './photo/icon-192-maskable.png',
+  './photo/icon-512-maskable.png'
 ];
 
 self.addEventListener('install', (event) => {

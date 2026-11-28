@@ -6,7 +6,7 @@
   <title>Aniket Sainik School - Excellence in Education &amp; Discipline</title>
   <meta name="description" content="Aniket Sainik School, Sakharkherda - Excellence in Education, Discipline, and Character Building. SSC Affiliated Co-Educational Day &amp; Boarding School. Admissions Open for 2026-27." />
   <meta name="keywords" content="Aniket Sainik School, Sakharkherda, Buldhana, Sainik School, SSC school, admission 2026-27, hostel school" />
-  <meta name="theme-color" content="#0c2340" />
+  <meta name="theme-color" content="#0c1b4d" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="Aniket Sainik" />
@@ -1110,6 +1110,27 @@
     </div>
   </div>
 
+  <!-- Floating PWA Install / Downloaded Highlight Banner (Chrome) -->
+  <div id="pwaToast" class="fixed bottom-4 left-4 right-4 sm:left-auto sm:right-16 sm:max-w-md z-40 hidden">
+    <div id="pwaToastCard" class="bg-sky-950 text-white border-2 border-amber-400 rounded-2xl p-4 shadow-2xl flex items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <img src="photo/icon-192.png" alt="App Icon" class="w-10 h-10 rounded-full shrink-0" />
+        <div class="text-xs leading-snug">
+          <div id="pwaToastTitle" class="font-bold text-amber-300 text-sm">Install School App</div>
+          <div id="pwaToastMsg" class="text-slate-200">Add Aniket Sainik School to your Home Screen — safe &amp; offline-ready.</div>
+        </div>
+      </div>
+      <div class="flex items-center gap-1.5 shrink-0">
+        <button id="pwaToastBtn" type="button" class="px-3 py-1.5 rounded-lg bg-amber-400 hover:bg-amber-300 text-slate-950 font-bold text-xs cursor-pointer">
+          Install
+        </button>
+        <button id="pwaToastClose" type="button" class="p-1.5 text-slate-300 hover:text-white text-sm" aria-label="Close">
+          ✕
+        </button>
+      </div>
+    </div>
+  </div>
+
   <!-- Scroll to top button -->
   <button
     id="scrollTopBtn"
@@ -1175,12 +1196,73 @@
       }
     });
 
-    // Register PWA Service Worker
+    // Register PWA Service Worker & Chrome Install Banner
     if ('serviceWorker' in navigator) {
       window.addEventListener('load', () => {
         navigator.serviceWorker.register('./sw.js').catch(() => {});
       });
     }
+
+    const pwaToast = document.getElementById('pwaToast');
+    const pwaToastCard = document.getElementById('pwaToastCard');
+    const pwaToastTitle = document.getElementById('pwaToastTitle');
+    const pwaToastMsg = document.getElementById('pwaToastMsg');
+    const pwaToastBtn = document.getElementById('pwaToastBtn');
+    const pwaToastClose = document.getElementById('pwaToastClose');
+    const isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+    let homeInstallPrompt = null;
+
+    if (!isStandalone && localStorage.getItem('ass_pwa_installed') === '1') {
+      pwaToastCard.classList.remove('bg-sky-950');
+      pwaToastCard.classList.add('bg-emerald-700');
+      pwaToastTitle.textContent = '✅ App Officially Downloaded!';
+      pwaToastMsg.textContent = 'Aniket Sainik School app is installed on your mobile. Visit the app from your Home Screen!';
+      pwaToastBtn.classList.add('hidden');
+      pwaToast.classList.remove('hidden');
+    }
+
+    window.addEventListener('beforeinstallprompt', (e) => {
+      e.preventDefault();
+      homeInstallPrompt = e;
+      localStorage.removeItem('ass_pwa_installed');
+      if (!isStandalone && sessionStorage.getItem('ass_toast_dismissed') !== '1') {
+        pwaToastCard.classList.remove('bg-emerald-700');
+        pwaToastCard.classList.add('bg-sky-950');
+        pwaToastTitle.textContent = '📲 Install School App';
+        pwaToastMsg.textContent = 'Add Aniket Sainik School to your Home Screen — safe & offline-ready.';
+        pwaToastBtn.classList.remove('hidden');
+        pwaToast.classList.remove('hidden');
+      }
+    });
+
+    pwaToastBtn.addEventListener('click', async () => {
+      if (!homeInstallPrompt) return;
+      homeInstallPrompt.prompt();
+      const { outcome } = await homeInstallPrompt.userChoice;
+      homeInstallPrompt = null;
+      if (outcome === 'accepted') {
+        pwaToastTitle.textContent = '⏳ Installing App...';
+        pwaToastMsg.textContent = 'Adding Aniket Sainik School to your Home Screen...';
+        pwaToastBtn.classList.add('hidden');
+      }
+    });
+
+    window.addEventListener('appinstalled', () => {
+      localStorage.setItem('ass_pwa_installed', '1');
+      if (!isStandalone) {
+        pwaToastCard.classList.remove('bg-sky-950');
+        pwaToastCard.classList.add('bg-emerald-700');
+        pwaToastTitle.textContent = '✅ App is Officially Downloaded on Your Mobile!';
+        pwaToastMsg.textContent = 'Please close Chrome and visit the Aniket Sainik School app from your Home Screen.';
+        pwaToastBtn.classList.add('hidden');
+        pwaToast.classList.remove('hidden');
+      }
+    });
+
+    pwaToastClose.addEventListener('click', () => {
+      pwaToast.classList.add('hidden');
+      sessionStorage.setItem('ass_toast_dismissed', '1');
+    });
   </script>
 </body>
 </html>
