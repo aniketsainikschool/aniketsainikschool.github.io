@@ -1,0 +1,25 @@
+{
+  "name": "Aniket Sainik School",
+  "short_name": "Aniket Sainik",
+  "description": "Official app of Aniket Sainik School, Sakharkherda — Excellence in Education, Discipline, and Character Building.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#0c2340",
+  "theme_color": "#0c2340",
+  "icons": [
+    {
+      "src": "photo/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "photo/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

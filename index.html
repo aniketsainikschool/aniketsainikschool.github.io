@@ -6,6 +6,13 @@
   <title>Aniket Sainik School - Excellence in Education &amp; Discipline</title>
   <meta name="description" content="Aniket Sainik School, Sakharkherda - Excellence in Education, Discipline, and Character Building. SSC Affiliated Co-Educational Day &amp; Boarding School. Admissions Open for 2026-27." />
   <meta name="keywords" content="Aniket Sainik School, Sakharkherda, Buldhana, Sainik School, SSC school, admission 2026-27, hostel school" />
+  <meta name="theme-color" content="#0c2340" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Aniket Sainik" />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="icon" type="image/png" sizes="192x192" href="photo/icon-192.png" />
+  <link rel="apple-touch-icon" href="photo/apple-touch-icon.png" />
 
   <!-- Tailwind CSS via CDN -->
   <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
@@ -1167,6 +1174,13 @@
         closeLightbox();
       }
     });
+
+    // Register PWA Service Worker
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js').catch(() => {});
+      });
+    }
   </script>
 </body>
 </html>
