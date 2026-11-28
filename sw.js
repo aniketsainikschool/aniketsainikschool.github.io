@@ -1,4 +1,4 @@
-const CACHE_NAME = 'aniket-sainik-v2';
+const CACHE_NAME = 'aniket-sainik-v3';
 const APP_SHELL = [
   './',
   './index.html',
@@ -6,10 +6,10 @@ const APP_SHELL = [
   './manifest.webmanifest',
   './photo/schoollogo.jpeg',
   './photo/schoolimage.jpeg',
-  './photo/icon-192.png',
-  './photo/icon-512.png',
-  './photo/icon-192-maskable.png',
-  './photo/icon-512-maskable.png'
+  './photo/icon-192-v3.png',
+  './photo/icon-512-v3.png',
+  './photo/icon-192-maskable-v3.png',
+  './photo/icon-512-maskable-v3.png'
 ];
 
 self.addEventListener('install', (event) => {
@@ -35,8 +35,7 @@ self.addEventListener('fetch', (event) => {
   if (url.origin !== self.location.origin) return;
   if (url.pathname.endsWith('.apk')) return;
 
-  // Network-first for HTML pages so updates show immediately
-  if (event.request.mode === 'navigate' || url.pathname.endsWith('.html')) {
+  if (event.request.mode === 'navigate' || url.pathname.endsWith('.html') || url.pathname.endsWith('.webmanifest')) {
     event.respondWith(
       fetch(event.request)
         .then((res) => {
@@ -49,7 +48,6 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // Cache-first with background refresh for local images/assets
   event.respondWith(
     caches.match(event.request).then((cached) => {
       const fetchPromise = fetch(event.request)
