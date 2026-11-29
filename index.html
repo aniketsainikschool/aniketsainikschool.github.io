@@ -63,13 +63,15 @@
           <svg class="w-4 h-4 text-amber-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
           </svg>
+          <span class="text-amber-300 font-semibold">Call:</span>
           <a href="tel:+918237372626" class="hover:text-amber-300 transition-colors">+91-8237372626</a>
           <span class="text-slate-500">/</span>
-          <a href="tel:+917447622626" class="hover:text-amber-300 transition-colors">7447622626</a>
-          <span class="text-slate-500">/</span>
-          <a href="tel:+918055832626" class="hover:text-amber-300 transition-colors">8055832626</a>
-          <span class="text-slate-500">/</span>
           <a href="tel:+919623361291" class="hover:text-amber-300 transition-colors">9623361291</a>
+          <span class="text-slate-600 hidden sm:inline">|</span>
+          <span class="text-emerald-300 font-semibold">WhatsApp:</span>
+          <a href="https://wa.me/918055832626" target="_blank" rel="noopener noreferrer" class="hover:text-amber-300 transition-colors">8055832626</a>
+          <span class="text-slate-500">/</span>
+          <a href="https://wa.me/919623361291" target="_blank" rel="noopener noreferrer" class="hover:text-amber-300 transition-colors">9623361291</a>
         </div>
         <div class="inline-flex items-center gap-1.5">
           <svg class="w-4 h-4 text-amber-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
@@ -101,17 +103,28 @@
   <!-- Navbar -->
   <nav class="bg-slate-900 text-white sticky top-0 z-40 shadow-md border-b border-slate-800">
     <div class="max-w-6xl mx-auto px-4">
-      <div class="flex items-center justify-between h-16">
-        <a href="#home" class="flex items-center gap-3">
-          <img src="photo/schoollogo.jpeg" alt="Aniket Sainik School Logo" class="w-11 h-11 rounded-full object-cover border-2 border-amber-400" />
-          <div class="leading-tight">
-            <div class="text-amber-400 font-bold text-sm sm:text-base tracking-wide">ANIKET SAINIK SCHOOL</div>
-            <div class="text-[11px] text-slate-300">Sakharkherda • Building Leaders Since 2014</div>
-          </div>
-        </a>
+      <div class="flex items-center justify-between h-16 gap-2">
+        <div class="flex items-center gap-2 min-w-0">
+          <!-- In-App Back Button (appears when navigating sections on mobile/app) -->
+          <button
+            id="inAppBackBtn"
+            type="button"
+            class="hidden shrink-0 items-center gap-1 px-2.5 py-1.5 rounded-lg bg-sky-900 hover:bg-sky-800 text-amber-300 text-xs font-bold border border-sky-700 cursor-pointer"
+            aria-label="Go back"
+          >
+            ← Back
+          </button>
+          <a href="#home" class="flex items-center gap-2.5 min-w-0">
+            <img src="photo/schoollogo.jpeg" alt="Aniket Sainik School Logo" class="w-10 h-10 sm:w-11 sm:h-11 rounded-full object-cover border-2 border-amber-400 shrink-0" />
+            <div class="leading-tight truncate">
+              <div class="text-amber-400 font-bold text-xs sm:text-base tracking-wide truncate">ANIKET SAINIK SCHOOL</div>
+              <div class="text-[10px] sm:text-[11px] text-slate-300 truncate" data-mr="साखरखेर्डा • २०१४ पासून भावी नेतृत्व घडवत आहे">Sakharkherda • Building Leaders Since 2014</div>
+            </div>
+          </a>
+        </div>
 
         <!-- Desktop Menu -->
-        <div class="hidden lg:flex items-center gap-5 text-xs xl:text-sm font-semibold tracking-wide">
+        <div class="hidden lg:flex items-center gap-4 text-xs font-semibold tracking-wide">
           <a href="#home" class="hover:text-amber-400 transition-colors">HOME</a>
           <a href="#notices" class="hover:text-amber-400 transition-colors">NOTICES</a>
           <a href="#about" class="hover:text-amber-400 transition-colors">ABOUT</a>
@@ -124,19 +137,30 @@
           <a href="#contact" class="hover:text-amber-400 transition-colors">CONTACT</a>
         </div>
 
-        <!-- Mobile Menu Button -->
-        <button
-          id="navToggle"
-          type="button"
-          class="lg:hidden p-2 rounded-lg hover:bg-slate-800 focus:outline-none focus:ring-2 focus:ring-amber-400"
-          aria-label="Toggle navigation"
-          aria-expanded="false"
-          aria-controls="mobileMenu"
-        >
-          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
-          </svg>
-        </button>
+        <!-- Language Selector + Mobile Menu Button -->
+        <div class="flex items-center gap-2 shrink-0">
+          <select
+            id="langSelect"
+            aria-label="Select Language"
+            class="bg-slate-800 border border-amber-400/50 text-amber-300 text-xs font-bold rounded-lg px-2 py-1.5 focus:outline-none focus:ring-2 focus:ring-amber-400 cursor-pointer"
+          >
+            <option value="en">English</option>
+            <option value="mr">मराठी + Eng</option>
+          </select>
+
+          <button
+            id="navToggle"
+            type="button"
+            class="lg:hidden p-2 rounded-lg hover:bg-slate-800 focus:outline-none focus:ring-2 focus:ring-amber-400"
+            aria-label="Toggle navigation"
+            aria-expanded="false"
+            aria-controls="mobileMenu"
+          >
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+            </svg>
+          </button>
+        </div>
       </div>
     </div>
 
@@ -201,8 +225,8 @@
       <h1 class="text-2xl sm:text-4xl md:text-5xl font-extrabold text-amber-400 tracking-wide leading-tight">
         SHAPING TOMORROW'S LEADERS TODAY
       </h1>
-      <p class="mt-3 text-base sm:text-lg font-medium text-amber-100">Decorum • Discipline • Development</p>
-      <p class="mt-4 text-sm sm:text-base text-slate-200 max-w-2xl mx-auto leading-relaxed">
+      <p class="mt-3 text-base sm:text-lg font-medium text-amber-100" data-mr="शिस्त • अनुशासन • विकास">Decorum • Discipline • Development</p>
+      <p class="mt-4 text-sm sm:text-base text-slate-200 max-w-2xl mx-auto leading-relaxed" data-mr="साखरखेर्डा येथील इंग्रजी माध्यमाची सह-शिक्षण संस्था — नर्सरी ते इयत्ता १० वी पर्यंत दर्जेदार शिक्षण, क्रीडा कौशल्य आणि सैनिकी शिस्त.">
         An English-medium co-educational institution in Sakharkherda dedicated to nurturing young minds
         from Nursery to Class X with strong academics, sports excellence, and military-style discipline.
       </p>
@@ -219,7 +243,7 @@
           </svg>
           NOTICE BOARD
         </a>
-        <a href="https://wa.me/918237372626?text=Hello%20Aniket%20Sainik%20School%2C%20I%20would%20like%20information%20about%20Admissions%202026-27." target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 px-7 py-3 rounded-full bg-emerald-600 hover:bg-emerald-500 text-sm sm:text-base font-semibold shadow-lg transition-colors">
+        <a href="https://wa.me/918055832626?text=Hello%20Aniket%20Sainik%20School%2C%20I%20would%20like%20information%20about%20Admissions%202026-27." target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 px-7 py-3 rounded-full bg-emerald-600 hover:bg-emerald-500 text-sm sm:text-base font-semibold shadow-lg transition-colors">
           WHATSAPP ENQUIRY
         </a>
       </div>
@@ -236,27 +260,27 @@
         <div class="mt-7 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3 sm:gap-4">
           <div class="bg-sky-950 text-center text-white rounded-xl py-4 px-2 shadow-card">
             <div class="text-2xl sm:text-3xl font-bold text-amber-400">2014</div>
-            <div class="text-xs text-slate-200 mt-1">Year Established</div>
+            <div class="text-xs text-slate-200 mt-1" data-mr="स्थापना वर्ष">Year Established</div>
           </div>
           <div class="bg-white border border-slate-200 text-center rounded-xl py-4 px-2 shadow-card">
             <div class="text-2xl sm:text-3xl font-bold text-sky-900">450+</div>
-            <div class="text-xs text-slate-600 mt-1">Students Enrolled</div>
+            <div class="text-xs text-slate-600 mt-1" data-mr="प्रवेशित विद्यार्थी">Students Enrolled</div>
           </div>
           <div class="bg-white border border-slate-200 text-center rounded-xl py-4 px-2 shadow-card">
-            <div class="text-2xl sm:text-3xl font-bold text-emerald-700">40+</div>
-            <div class="text-xs text-slate-600 mt-1">Expert Teachers</div>
+            <div class="text-2xl sm:text-3xl font-bold text-emerald-700">30+</div>
+            <div class="text-xs text-slate-600 mt-1" data-mr="अनुभवी शिक्षक">Expert Teachers</div>
           </div>
           <div class="bg-white border border-slate-200 text-center rounded-xl py-4 px-2 shadow-card">
             <div class="text-2xl sm:text-3xl font-bold text-sky-900">8</div>
-            <div class="text-xs text-slate-600 mt-1">Acre Campus</div>
+            <div class="text-xs text-slate-600 mt-1" data-mr="एकर परिसर">Acre Campus</div>
           </div>
           <div class="bg-white border border-slate-200 text-center rounded-xl py-4 px-2 shadow-card">
             <div class="text-2xl sm:text-3xl font-bold text-emerald-700">100%</div>
-            <div class="text-xs text-slate-600 mt-1">Board Pass Rate</div>
+            <div class="text-xs text-slate-600 mt-1" data-mr="बोर्ड निकाल">Board Pass Rate</div>
           </div>
           <div class="bg-sky-950 text-center text-white rounded-xl py-4 px-2 shadow-card">
             <div class="text-2xl sm:text-3xl font-bold text-amber-400">5+</div>
-            <div class="text-xs text-slate-200 mt-1">National Awards</div>
+            <div class="text-xs text-slate-200 mt-1" data-mr="राज्यस्तरीय पुरस्कार">State Awards</div>
           </div>
         </div>
       </div>
@@ -271,35 +295,38 @@
               </svg>
               Official Notice Board
             </h3>
-            <span class="text-xs font-semibold text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-full">2026–27</span>
+            <div class="flex items-center gap-2">
+              <a href="#home" class="text-xs font-semibold text-slate-500 hover:text-sky-900">← Home</a>
+              <span class="text-xs font-semibold text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-full">2026–27</span>
+            </div>
           </div>
           <ul class="divide-y divide-slate-100 text-sm">
             <li class="py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
               <div>
                 <span class="inline-block bg-red-600 text-white text-[10px] font-bold px-2 py-0.5 rounded mr-1.5">NEW</span>
-                <span class="font-semibold text-slate-800">Admissions Open for 2026–27 (Nursery to Class X)</span>
-                <div class="text-xs text-slate-500 mt-0.5">Day Scholar &amp; Hostel seats available • Office hours 10 AM – 3 PM</div>
+                <span class="font-semibold text-slate-800" data-mr="२०२६–२७ प्रवेश प्रक्रिया सुरू (नर्सरी ते इयत्ता १० वी)">Admissions Open for 2026–27 (Nursery to Class X)</span>
+                <div class="text-xs text-slate-500 mt-0.5" data-mr="डे स्कॉलर व वसतिगृह प्रवेश उपलब्ध • कार्यालय वेळ सकाळी १० ते दुपारी ३">Day Scholar &amp; Hostel seats available • Office hours 10 AM – 3 PM</div>
               </div>
               <a href="#admission" class="text-xs font-bold text-sky-900 hover:text-sky-700 shrink-0 underline">Apply Now →</a>
             </li>
             <li class="py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
               <div>
-                <span class="font-semibold text-slate-800">Academic Calendar, Fee Plan &amp; Exam Schedule</span>
-                <div class="text-xs text-slate-500 mt-0.5">View official annual planning circular</div>
+                <span class="font-semibold text-slate-800" data-mr="वार्षिक नियोजन, शुल्क रचना व परीक्षा वेळापत्रक">Academic Calendar, Fee Plan &amp; Exam Schedule</span>
+                <div class="text-xs text-slate-500 mt-0.5" data-mr="अधिकृत वार्षिक नियोजन परिपत्रक पहा">View official annual planning circular</div>
               </div>
-              <a href="photo/SchoolAnnualPlan.jpeg" target="_blank" rel="noopener noreferrer" class="text-xs font-bold text-sky-900 hover:text-sky-700 shrink-0 underline">View Notice →</a>
+              <button type="button" class="lightbox-trigger text-xs font-bold text-sky-900 hover:text-sky-700 shrink-0 underline text-left cursor-pointer" data-src="photo/SchoolAnnualPlan.jpeg" data-caption="Academic Calendar &amp; Annual Plan">View Notice →</button>
             </li>
             <li class="py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
               <div>
-                <span class="font-semibold text-slate-800">School Rules &amp; Cadet Discipline Guidelines</span>
-                <div class="text-xs text-slate-500 mt-0.5">Mandatory uniform, attendance, and campus code</div>
+                <span class="font-semibold text-slate-800" data-mr="शाळेचे नियम व विद्यार्थी शिस्त मार्गदर्शक तत्त्वे">School Rules &amp; Cadet Discipline Guidelines</span>
+                <div class="text-xs text-slate-500 mt-0.5" data-mr="गणवेश, उपस्थिती आणि परिसर शिस्त नियम">Mandatory uniform, attendance, and campus code</div>
               </div>
-              <a href="photo/Schooldesipline.png" target="_blank" rel="noopener noreferrer" class="text-xs font-bold text-sky-900 hover:text-sky-700 shrink-0 underline">View Rules →</a>
+              <button type="button" class="lightbox-trigger text-xs font-bold text-sky-900 hover:text-sky-700 shrink-0 underline text-left cursor-pointer" data-src="photo/Schooldesipline.png" data-caption="School Rules &amp; Discipline">View Rules →</button>
             </li>
             <li class="py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
               <div>
-                <span class="font-semibold text-slate-800">Past Class X Board Toppers &amp; Result Posters</span>
-                <div class="text-xs text-slate-500 mt-0.5">100% pass rate • Highest score 89.20%</div>
+                <span class="font-semibold text-slate-800" data-mr="इयत्ता १० वी बोर्ड गुणवंत विद्यार्थी व निकाल पोस्टर्स">Past Class X Board Toppers &amp; Result Posters</span>
+                <div class="text-xs text-slate-500 mt-0.5" data-mr="१००% निकाल • शाळा टॉपर ८९.२०%">100% pass rate • Highest score 89.20%</div>
               </div>
               <a href="#toppers" class="text-xs font-bold text-sky-900 hover:text-sky-700 shrink-0 underline">View Posters →</a>
             </li>
@@ -312,23 +339,23 @@
             <ul class="space-y-2.5 text-xs sm:text-sm text-slate-200">
               <li class="flex items-start gap-2">
                 <span class="text-amber-400 font-bold">✓</span>
-                <span><b>SSC Affiliated:</b> UDISE 27041301714 • Index 04.05.045</span>
+                <span data-mr="SSC संलग्न: UDISE 27041301714 • Index 04.05.045"><b>SSC Affiliated:</b> UDISE 27041301714 • Index 04.05.045</span>
               </li>
               <li class="flex items-start gap-2">
                 <span class="text-amber-400 font-bold">✓</span>
-                <span><b>Safe Residential Hostel:</b> 24/7 warden care &amp; nutritious mess</span>
+                <span data-mr="सुरक्षित वसतिगृह: २४ तास वॉर्डन देखरेख व पौष्टिक भोजन"><b>Safe Residential Hostel:</b> 24/7 warden care &amp; nutritious mess</span>
               </li>
               <li class="flex items-start gap-2">
                 <span class="text-amber-400 font-bold">✓</span>
-                <span><b>24/7 Campus Security:</b> Full CCTV coverage &amp; trained guards</span>
+                <span data-mr="२४/७ सुरक्षा: संपूर्ण परिसरात CCTV कॅमेरे व प्रशिक्षित रक्षक"><b>24/7 Campus Security:</b> Full CCTV coverage &amp; trained guards</span>
               </li>
               <li class="flex items-start gap-2">
                 <span class="text-amber-400 font-bold">✓</span>
-                <span><b>GPS School Buses:</b> Safe pickup across nearby villages</span>
+                <span data-mr="GPS स्कूल बस सेवा: परिसरातील सर्व गावांसाठी सुरक्षित वाहतूक"><b>GPS School Buses:</b> Safe pickup across nearby villages</span>
               </li>
               <li class="flex items-start gap-2">
                 <span class="text-amber-400 font-bold">✓</span>
-                <span><b>Lakshya Career Academy:</b> Army-style discipline &amp; PT training</span>
+                <span data-mr="लक्ष्य करिअर अकॅडमी: सैनिकी शिस्त व शारीरिक प्रशिक्षण"><b>Lakshya Career Academy:</b> Army-style discipline &amp; PT training</span>
               </li>
             </ul>
           </div>
@@ -346,20 +373,20 @@
       <div class="text-center">
         <h2 class="text-xl sm:text-2xl font-bold text-sky-950">ABOUT ANIKET SAINIK SCHOOL</h2>
         <div class="w-16 h-1 bg-amber-400 mx-auto mt-2 rounded-full"></div>
-        <p class="mt-3 text-sm sm:text-base text-slate-600">Established in 2014, Nurturing Excellence for Over a Decade</p>
+        <p class="mt-3 text-sm sm:text-base text-slate-600" data-mr="२०१४ मध्ये स्थापित — एक दशकाहून अधिक काळाची शैक्षणिक परंपरा">Established in 2014, Nurturing Excellence for Over a Decade</p>
       </div>
 
       <div class="grid md:grid-cols-2 gap-8 items-center">
         <div class="bg-slate-50 border border-slate-200 rounded-xl p-6 shadow-card text-sm sm:text-base leading-relaxed">
           <h3 class="text-lg font-bold text-sky-950 mb-2">Our Story</h3>
           <div class="w-16 h-0.5 bg-amber-400 mb-4"></div>
-          <p>
+          <p data-mr="अनिकेत सैनिक स्कूल ही साखरखेर्डा येथील दर्जेदार शिक्षणाची अग्रेसर संस्था आहे. श्री. अर्जुन काळणू गवई (अध्यक्ष) यांनी भावी नेतृत्व घडवण्याच्या दृष्टीकोनातून या संस्थेची स्थापना केली असून येथे शिक्षण, चारित्र्य संवर्धन आणि शारीरिक प्रशिक्षणाचा सुंदर संगम आहे.">
             Aniket Sainik School stands as a beacon of educational excellence in Sakharkherda.
             Founded by Mr. Arjun Kalnu Gawai (President of Aniket Sainik School, Lakshya Career Academy,
             NAFS Engineering College, and Urdu Junior College), our institution combines rigorous academics
             with character development, physical training, and moral values.
           </p>
-          <p class="mt-3">
+          <p class="mt-3" data-mr="प्रत्येक विद्यार्थ्याचा सर्वांगीण विकास व्हावा आणि तो एक शिस्तबद्ध व जबाबदार नागरिक बनावा, हा आमचा मुख्य उद्देश आहे.">
             We believe in holistic development where every student explores their potential, develops critical
             thinking, and grows into a disciplined, responsible citizen.
           </p>
@@ -469,7 +496,7 @@
       <div class="text-center">
         <h2 class="text-xl sm:text-2xl font-bold text-sky-950">ACADEMICS &amp; HOUSE SYSTEM</h2>
         <div class="w-16 h-1 bg-amber-400 mx-auto mt-2 rounded-full"></div>
-        <p class="mt-3 text-sm sm:text-base text-slate-600">Comprehensive SSC Affiliated Education from Nursery to Class X</p>
+        <p class="mt-3 text-sm sm:text-base text-slate-600" data-mr="नर्सरी ते इयत्ता १० वी पर्यंत SSC संलग्न संपूर्ण शिक्षण">Comprehensive SSC Affiliated Education from Nursery to Class X</p>
       </div>
 
       <div class="grid md:grid-cols-2 gap-6">
@@ -680,7 +707,7 @@
         <div>
           <h2 class="text-xl sm:text-2xl font-bold text-sky-950">EVENTS &amp; STUDENTS GALLERY</h2>
           <div class="w-16 h-1 bg-amber-400 mt-2 rounded-full"></div>
-          <p class="mt-2 text-sm text-slate-600">Select a category from the dropdown to explore event &amp; student photos and videos.</p>
+          <p class="mt-2 text-sm text-slate-600" data-mr="कार्यक्रम आणि विद्यार्थ्यांचे फोटो व व्हिडिओ पाहण्यासाठी खालील पर्याय निवडा.">Select a category from the dropdown to explore event &amp; student photos and videos.</p>
         </div>
 
         <!-- Dropdown Selector -->
@@ -699,73 +726,57 @@
       </div>
 
       <!-- 1. Events Photos -->
-      <div id="panel-events-photos" class="media-panel grid sm:grid-cols-2 lg:grid-cols-4 gap-4 text-xs text-center font-medium text-slate-700">
+      <div id="panel-events-photos" class="media-panel grid sm:grid-cols-2 lg:grid-cols-3 gap-4 text-xs text-center font-medium text-slate-700">
         <button type="button" class="gallery-item group text-center space-y-1.5 focus:outline-none" data-caption="Annual Day Celebration">
-          <img src="photo/annual.jpeg" alt="Annual Day" loading="lazy" class="w-full h-44 object-cover rounded-xl shadow-card group-hover:opacity-90 transition-opacity" />
+          <img src="photo/annual.jpeg" alt="Annual Day" loading="lazy" class="w-full h-48 object-cover rounded-xl shadow-card group-hover:opacity-90 transition-opacity" />
           <div>Annual Day</div>
         </button>
         <button type="button" class="gallery-item group text-center space-y-1.5 focus:outline-none" data-caption="Sports Day Action">
-          <img src="photo/sports.jpeg" alt="Sports Day" loading="lazy" class="w-full h-44 object-cover rounded-xl shadow-card group-hover:opacity-90 transition-opacity" />
+          <img src="photo/sports.jpeg" alt="Sports Day" loading="lazy" class="w-full h-48 object-cover rounded-xl shadow-card group-hover:opacity-90 transition-opacity" />
           <div>Sports Day</div>
         </button>
-        <button type="button" class="gallery-item group text-center space-y-1.5 focus:outline-none" data-caption="Sports Day Highlights (Running, Cricket &amp; Kabaddi)">
-          <img src="photo/sportsday.jpeg" alt="Sports Day Highlights" loading="lazy" class="w-full h-44 object-cover rounded-xl shadow-card group-hover:opacity-90 transition-opacity" />
-          <div>Sports Meet Highlights</div>
-        </button>
         <button type="button" class="gallery-item group text-center space-y-1.5 focus:outline-none" data-caption="Republic Day &amp; Students Parade">
-          <img src="photo/parade.jpeg" alt="Students Parade" loading="lazy" class="w-full h-44 object-cover rounded-xl shadow-card group-hover:opacity-90 transition-opacity" />
+          <img src="photo/parade.jpeg" alt="Students Parade" loading="lazy" class="w-full h-48 object-cover rounded-xl shadow-card group-hover:opacity-90 transition-opacity" />
           <div>Cadet Parade</div>
         </button>
         <!-- Add more event photos in media/events/photos/ and copy a <button> block above -->
       </div>
 
-      <!-- 2. Events Videos (Folder Ready: media/events/videos/) -->
+      <!-- 2. Events Videos -->
       <div id="panel-events-videos" class="media-panel hidden">
-        <div class="bg-white border-2 border-dashed border-sky-900/30 rounded-2xl p-8 text-center space-y-3">
+        <div class="bg-white border border-slate-200 rounded-2xl p-8 text-center space-y-2 shadow-card">
           <div class="w-12 h-12 rounded-full bg-sky-100 text-sky-900 mx-auto flex items-center justify-center">
             <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z" />
             </svg>
           </div>
           <h3 class="text-base font-bold text-sky-950">Event Videos Coming Soon</h3>
-          <p class="text-xs sm:text-sm text-slate-600 max-w-lg mx-auto">
-            Annual Day, Republic Day Parade, Sports Meet, and Cultural Fest videos will be uploaded here.
+          <p class="text-xs sm:text-sm text-slate-600 max-w-lg mx-auto" data-mr="वार्षिक स्नेहसंमेलन, प्रजासत्ताक दिन परेड आणि क्रीडा स्पर्धांचे व्हिडिओ लवकरच येथे अपलोड केले जातील.">
+            Annual Day, Republic Day Parade, Sports Meet, and Cultural Fest videos will be updated soon.
           </p>
-          <div class="inline-block text-[11px] font-mono bg-slate-100 text-slate-700 px-3 py-1 rounded-lg">
-            Folder ready: media/events/videos/
-          </div>
         </div>
-        <!-- Example video card once you add files in media/events/videos/:
-        <div class="grid md:grid-cols-2 gap-5 mt-4">
-          <div class="bg-white rounded-xl p-3 shadow-card">
-            <video controls class="w-full rounded-lg"><source src="media/events/videos/annual-day.mp4" type="video/mp4" /></video>
-            <div class="mt-2 text-xs font-semibold text-sky-950 text-center">Annual Day 2026</div>
-          </div>
-        </div>
-        -->
+        <!-- Add videos in media/events/videos/ and place <video> cards here -->
       </div>
 
-      <!-- 3. Students Photos (Folder Ready: media/students/photos/) -->
+      <!-- 3. Students Photos -->
       <div id="panel-students-photos" class="media-panel hidden">
-        <div class="bg-white border-2 border-dashed border-sky-900/30 rounded-2xl p-8 text-center space-y-3">
+        <div class="bg-white border border-slate-200 rounded-2xl p-8 text-center space-y-2 shadow-card">
           <div class="w-12 h-12 rounded-full bg-amber-100 text-amber-800 mx-auto flex items-center justify-center">
             <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
             </svg>
           </div>
-          <h3 class="text-base font-bold text-sky-950">Student Activity Photos Folder Ready</h3>
-          <p class="text-xs sm:text-sm text-slate-600 max-w-lg mx-auto">
-            Classroom projects, cadet training, NCC/Lakshya parade, and student achievement photos will appear here.
+          <h3 class="text-base font-bold text-sky-950">Student Activity Photos Coming Soon</h3>
+          <p class="text-xs sm:text-sm text-slate-600 max-w-lg mx-auto" data-mr="वर्ग उपक्रम, परेड प्रशिक्षण आणि विद्यार्थ्यांच्या कामगिरीचे फोटो लवकरच येथे अपलोड केले जातील.">
+            Classroom projects, cadet training, and student achievement photos will be updated soon.
           </p>
-          <div class="inline-block text-[11px] font-mono bg-slate-100 text-slate-700 px-3 py-1 rounded-lg">
-            Folder ready: media/students/photos/
-          </div>
         </div>
+        <!-- Add student photos in media/students/photos/ -->
       </div>
 
-      <!-- 4. Students Videos (Folder Ready: media/students/videos/) -->
+      <!-- 4. Students Videos -->
       <div id="panel-students-videos" class="media-panel hidden">
-        <div class="bg-white border-2 border-dashed border-sky-900/30 rounded-2xl p-8 text-center space-y-3">
+        <div class="bg-white border border-slate-200 rounded-2xl p-8 text-center space-y-2 shadow-card">
           <div class="w-12 h-12 rounded-full bg-emerald-100 text-emerald-800 mx-auto flex items-center justify-center">
             <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z" />
@@ -773,13 +784,11 @@
             </svg>
           </div>
           <h3 class="text-base font-bold text-sky-950">Student Videos Coming Soon</h3>
-          <p class="text-xs sm:text-sm text-slate-600 max-w-lg mx-auto">
-            Student speeches, march-past drills, science models, and sports highlights will be uploaded here.
+          <p class="text-xs sm:text-sm text-slate-600 max-w-lg mx-auto" data-mr="विद्यार्थ्यांची भाषणे, कवायत आणि क्रीडा व्हिडिओ लवकरच येथे अपलोड केले जातील.">
+            Student speeches, march-past drills, science models, and sports highlights will be updated soon.
           </p>
-          <div class="inline-block text-[11px] font-mono bg-slate-100 text-slate-700 px-3 py-1 rounded-lg">
-            Folder ready: media/students/videos/
-          </div>
         </div>
+        <!-- Add student videos in media/students/videos/ -->
       </div>
 
       <!-- Year-round events summary strip -->
@@ -818,34 +827,27 @@
         </div>
       </div>
 
-      <!-- Past 10th Student Posters Upload Showcase -->
-      <div class="bg-white/5 border-2 border-dashed border-amber-400/50 rounded-2xl p-6 sm:p-8 text-center space-y-4">
+      <!-- Past 10th Student Posters Showcase -->
+      <div class="bg-white/5 border border-amber-400/40 rounded-2xl p-6 sm:p-8 text-center space-y-4">
         <h3 class="text-lg font-bold text-amber-300">Past Class X (10th) Student Result Posters</h3>
-        <p class="text-xs sm:text-sm text-slate-200 max-w-2xl mx-auto">
-          Batch-wise SSC Board Topper posters will be displayed here so parents can view our consistent Class X academic track record.
+        <p class="text-xs sm:text-sm text-slate-200 max-w-2xl mx-auto" data-mr="मागील १० वी बोर्ड बॅचमधील गुणवंत विद्यार्थ्यांचे निकाल पोस्टर्स लवकरच येथे प्रसिद्ध केले जातील.">
+          Batch-wise SSC Board Topper posters will be displayed here shortly so parents can view our consistent Class X academic record.
         </p>
         <div class="grid sm:grid-cols-3 gap-4 pt-2 text-xs">
-          <div class="bg-slate-900/80 border border-slate-700 rounded-xl p-6 flex flex-col items-center justify-center min-h-[160px] text-slate-300">
-            <span class="text-amber-400 font-bold text-sm mb-1">Class X Poster Slot 1</span>
-            <span>Upload poster to <code class="text-amber-200">media/toppers/</code></span>
+          <div class="bg-slate-900/80 border border-slate-700 rounded-xl p-6 flex flex-col items-center justify-center min-h-[140px] text-slate-300">
+            <span class="text-amber-400 font-bold text-sm mb-1">SSC Batch 2024</span>
+            <span>Poster Coming Soon</span>
           </div>
-          <div class="bg-slate-900/80 border border-slate-700 rounded-xl p-6 flex flex-col items-center justify-center min-h-[160px] text-slate-300">
-            <span class="text-amber-400 font-bold text-sm mb-1">Class X Poster Slot 2</span>
-            <span>Upload poster to <code class="text-amber-200">media/toppers/</code></span>
+          <div class="bg-slate-900/80 border border-slate-700 rounded-xl p-6 flex flex-col items-center justify-center min-h-[140px] text-slate-300">
+            <span class="text-amber-400 font-bold text-sm mb-1">SSC Batch 2025</span>
+            <span>Poster Coming Soon</span>
           </div>
-          <div class="bg-slate-900/80 border border-slate-700 rounded-xl p-6 flex flex-col items-center justify-center min-h-[160px] text-slate-300">
-            <span class="text-amber-400 font-bold text-sm mb-1">Class X Poster Slot 3</span>
-            <span>Upload poster to <code class="text-amber-200">media/toppers/</code></span>
+          <div class="bg-slate-900/80 border border-slate-700 rounded-xl p-6 flex flex-col items-center justify-center min-h-[140px] text-slate-300">
+            <span class="text-amber-400 font-bold text-sm mb-1">SSC Batch 2026</span>
+            <span>Poster Coming Soon</span>
           </div>
         </div>
-        <!-- When you upload posters to media/toppers/, replace the grid above with:
-        <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5 pt-2">
-          <button type="button" class="gallery-item bg-white rounded-xl p-2 shadow-card" data-caption="SSC Class X Toppers - Batch 2024">
-            <img src="media/toppers/batch-2024.jpg" alt="SSC Class X Toppers 2024" class="w-full h-72 object-cover rounded-lg" />
-            <div class="py-2 text-xs font-bold text-sky-950">SSC Batch 2024 Toppers</div>
-          </button>
-        </div>
-        -->
+        <!-- Add poster images inside media/toppers/ and replace the cards above with gallery-item buttons -->
       </div>
     </div>
   </section>
@@ -877,10 +879,6 @@
           <div class="font-semibold text-sky-950">Vijay Jadhao Sir</div>
         </div>
         <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 shadow-card flex flex-col items-center">
-          <img src="Teachers/Satish Sir.jpeg" alt="Satish Gawai Sir" loading="lazy" class="faculty-img mb-2.5" />
-          <div class="font-semibold text-sky-950">Satish Gawai Sir</div>
-        </div>
-        <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 shadow-card flex flex-col items-center">
           <img src="Teachers/Bharat Sir.jpeg" alt="Bharat Sir" loading="lazy" class="faculty-img mb-2.5" />
           <div class="font-semibold text-sky-950">Bharat Sir</div>
         </div>
@@ -891,6 +889,12 @@
         <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 shadow-card flex flex-col items-center">
           <img src="Teachers/Yasmeen Mam.jpeg" alt="Yasmeen Mam" loading="lazy" class="faculty-img mb-2.5" />
           <div class="font-semibold text-sky-950">Yasmeen Mam</div>
+        </div>
+        <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 shadow-card flex flex-col items-center">
+          <div class="faculty-img mb-2.5 bg-sky-950 text-amber-400 flex items-center justify-center text-2xl font-bold" aria-label="Afroz Sir">
+            AS
+          </div>
+          <div class="font-semibold text-sky-950">Afroz Sir</div>
         </div>
 
         <!-- Additional Faculty (hidden until expanded) -->
@@ -907,20 +911,12 @@
           <div class="font-semibold text-sky-950">Harshali Bahekar Mam</div>
         </div>
         <div class="faculty-extra hidden bg-slate-50 border border-slate-200 rounded-xl p-4 shadow-card flex flex-col items-center">
-          <img src="Teachers/Shinde Mam.jpeg" alt="Shalini Shinde Mam" loading="lazy" class="faculty-img mb-2.5" />
-          <div class="font-semibold text-sky-950">Shalini Shinde Mam</div>
-        </div>
-        <div class="faculty-extra hidden bg-slate-50 border border-slate-200 rounded-xl p-4 shadow-card flex flex-col items-center">
           <img src="Teachers/Satish Kaluse.jpeg" alt="Satish Kalushe Sir" loading="lazy" class="faculty-img mb-2.5" />
           <div class="font-semibold text-sky-950">Satish Kalushe Sir</div>
         </div>
         <div class="faculty-extra hidden bg-slate-50 border border-slate-200 rounded-xl p-4 shadow-card flex flex-col items-center">
           <img src="Teachers/physical trainer.jpeg" alt="Physical Trainer Sumedh Dongardive Sir" loading="lazy" class="faculty-img mb-2.5" />
           <div class="font-semibold text-sky-950">Physical Trainer: Sumedh Dongardive Sir</div>
-        </div>
-        <div class="faculty-extra hidden bg-slate-50 border border-slate-200 rounded-xl p-4 shadow-card flex flex-col items-center">
-          <img src="Teachers/Jyoti Mam.jpeg" alt="Jyoti Mam" loading="lazy" class="faculty-img mb-2.5" />
-          <div class="font-semibold text-sky-950">Jyoti Mam</div>
         </div>
         <div class="faculty-extra hidden bg-slate-50 border border-slate-200 rounded-xl p-4 shadow-card flex flex-col items-center">
           <img src="Teachers/Gaikwad Mam.jpeg" alt="Gaikwad Mam" loading="lazy" class="faculty-img mb-2.5" />
@@ -931,10 +927,6 @@
             DM
           </div>
           <div class="font-semibold text-sky-950">Dongardive Mam</div>
-        </div>
-        <div class="faculty-extra hidden bg-slate-50 border border-slate-200 rounded-xl p-4 shadow-card flex flex-col items-center">
-          <img src="Teachers/Kiran Mam.jpeg" alt="Kiran Mam" loading="lazy" class="faculty-img mb-2.5" />
-          <div class="font-semibold text-sky-950">Kiran Mam</div>
         </div>
         <div class="faculty-extra hidden bg-slate-50 border border-slate-200 rounded-xl p-4 shadow-card flex flex-col items-center">
           <img src="Teachers/Yogita Mam.jpeg" alt="Yogita Gavhad Mam" loading="lazy" class="faculty-img mb-2.5" />
@@ -956,7 +948,7 @@
           type="button"
           class="px-6 py-2.5 rounded-full bg-sky-950 hover:bg-sky-900 text-amber-400 font-bold text-xs sm:text-sm shadow transition-colors cursor-pointer"
         >
-          View All 21 Faculty Members ↓
+          View All 18 Faculty Members ↓
         </button>
       </div>
     </div>
@@ -987,7 +979,7 @@
             daughter excelled in both academics and extracurricular activities."
           </p>
           <div class="mt-4 pt-3 border-t border-slate-200">
-            <div class="font-bold text-sky-950">Mr. Devanand Shinde</div>
+            <div class="font-bold text-sky-950">Mrs. Ranjana Gawai</div>
             <div class="text-[11px] text-slate-500">Parent</div>
           </div>
         </div>
@@ -1033,7 +1025,7 @@
 
         <div class="bg-slate-900 border border-amber-400/30 rounded-xl p-6 shadow-card flex flex-col justify-center items-center text-center space-y-4">
           <h3 class="text-xl font-bold text-amber-400">Book an Admission Enquiry</h3>
-          <p class="text-sm text-slate-300 max-w-md">
+          <p class="text-sm text-slate-300 max-w-md" data-mr="ऑनलाईन चौकशी फॉर्म भरा किंवा फी व वसतिगृह माहितीसाठी थेट WhatsApp वर मेसेज करा.">
             Fill out our online Google Form to book a school visit or message us directly on WhatsApp for fee structure and hostel details.
           </p>
           <div class="flex flex-col sm:flex-row gap-3 w-full sm:w-auto">
@@ -1046,7 +1038,7 @@
               Open Enquiry Form
             </a>
             <a
-              href="https://wa.me/918237372626?text=Hello%20Aniket%20Sainik%20School%2C%20I%20want%20admission%20details%20for%202026-27."
+              href="https://wa.me/918055832626?text=Hello%20Aniket%20Sainik%20School%2C%20I%20want%20admission%20details%20for%202026-27."
               target="_blank"
               rel="noopener noreferrer"
               class="px-6 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-sm shadow-lg transition-colors"
@@ -1054,9 +1046,19 @@
               Chat on WhatsApp
             </a>
           </div>
-          <p class="text-xs text-slate-400">
-            Or call: <a href="tel:+918237372626" class="text-amber-300 underline">+91-8237372626</a> / <a href="tel:+918055832626" class="text-amber-300 underline">8055832626</a>
-          </p>
+          <div class="text-xs text-slate-300 space-y-1">
+            <div>
+              <b>WhatsApp Message:</b>
+              <a href="https://wa.me/918055832626" target="_blank" rel="noopener noreferrer" class="text-emerald-300 underline">8055832626</a> /
+              <a href="https://wa.me/919623361291" target="_blank" rel="noopener noreferrer" class="text-emerald-300 underline">9623361291</a>
+            </div>
+            <div>
+              <b>Calling Helpline:</b>
+              <a href="tel:+918237372626" class="text-amber-300 underline">+91-8237372626</a> /
+              <a href="tel:+919623361291" class="text-amber-300 underline">9623361291</a>
+            </div>
+          </div>
+          <a href="#home" class="text-xs font-semibold text-slate-400 hover:text-amber-300 pt-1">← Back to Home</a>
         </div>
       </div>
     </div>
@@ -1082,19 +1084,22 @@
             </p>
           </div>
           <div class="bg-emerald-700 text-white rounded-xl p-6 shadow-card text-sm space-y-2">
-            <h3 class="font-bold text-amber-300 mb-2">Phone &amp; Email</h3>
+            <h3 class="font-bold text-amber-300 mb-2">Phone, WhatsApp &amp; Email</h3>
             <p class="leading-relaxed">
-              <b>Helpline:</b><br />
+              <b>Calling Helpline:</b>
               <a href="tel:+918237372626" class="underline hover:text-amber-200">+91-8237372626</a> •
-              <a href="tel:+917447622626" class="underline hover:text-amber-200">+91-7447622626</a><br />
-              <a href="tel:+918055832626" class="underline hover:text-amber-200">+91-8055832626</a> •
               <a href="tel:+919623361291" class="underline hover:text-amber-200">+91-9623361291</a>
+            </p>
+            <p class="leading-relaxed">
+              <b>WhatsApp / Message:</b>
+              <a href="https://wa.me/918055832626" target="_blank" rel="noopener noreferrer" class="underline hover:text-amber-200">+91-8055832626</a> •
+              <a href="https://wa.me/919623361291" target="_blank" rel="noopener noreferrer" class="underline hover:text-amber-200">+91-9623361291</a>
             </p>
             <p>
               <b>Email:</b>
               <a href="mailto:aniketsainikschool1@gmail.com" class="underline hover:text-amber-200">aniketsainikschool1@gmail.com</a>
             </p>
-            <p><b>Office Hours:</b> Mon–Sat, 10:00 AM – 3:00 PM</p>
+            <p data-mr="कार्यालय वेळ: सोमवार ते शनिवार, सकाळी १०:०० ते दुपारी ३:००"><b>Office Hours:</b> Mon–Sat, 10:00 AM – 3:00 PM</p>
           </div>
         </div>
 
@@ -1132,8 +1137,8 @@
       <div>
         <h3 class="text-amber-400 font-semibold mb-3">Important Info</h3>
         <ul class="space-y-1.5">
-          <li><a href="photo/SchoolAnnualPlan.jpeg" target="_blank" rel="noopener noreferrer" class="hover:text-white transition-colors">Annual Plan &amp; Calendar</a></li>
-          <li><a href="photo/Schooldesipline.png" target="_blank" rel="noopener noreferrer" class="hover:text-white transition-colors">School Rules &amp; Discipline</a></li>
+          <li><button type="button" class="lightbox-trigger hover:text-white transition-colors cursor-pointer" data-src="photo/SchoolAnnualPlan.jpeg" data-caption="Academic Calendar &amp; Annual Plan">Annual Plan &amp; Calendar</button></li>
+          <li><button type="button" class="lightbox-trigger hover:text-white transition-colors cursor-pointer" data-src="photo/Schooldesipline.png" data-caption="School Rules &amp; Discipline">School Rules &amp; Discipline</button></li>
           <li><a href="app.html" class="hover:text-amber-300 text-amber-400 font-semibold transition-colors">Install Mobile App</a></li>
           <li><a href="qr-poster.html" class="hover:text-white transition-colors">Printable App QR Poster</a></li>
         </ul>
@@ -1154,7 +1159,8 @@
         <ul class="space-y-1.5">
           <li><a href="https://www.facebook.com/share/1D35LxcTpr/" target="_blank" rel="noopener noreferrer" class="hover:text-white transition-colors">Facebook</a></li>
           <li><a href="https://www.instagram.com/aniket_sainik_school?igsh=MXV3NXhuc2Z1MnBhOA==" target="_blank" rel="noopener noreferrer" class="hover:text-white transition-colors">Instagram</a></li>
-          <li><a href="https://wa.me/918237372626" target="_blank" rel="noopener noreferrer" class="hover:text-white transition-colors">WhatsApp Helpline</a></li>
+          <li><a href="https://wa.me/918055832626" target="_blank" rel="noopener noreferrer" class="hover:text-white transition-colors">WhatsApp (8055832626)</a></li>
+          <li><a href="https://wa.me/919623361291" target="_blank" rel="noopener noreferrer" class="hover:text-white transition-colors">WhatsApp (9623361291)</a></li>
           <li><a href="mailto:aniketsainikschool1@gmail.com" class="hover:text-white transition-colors">Email School</a></li>
         </ul>
       </div>
@@ -1189,7 +1195,7 @@
 
   <!-- Floating WhatsApp Button -->
   <a
-    href="https://wa.me/918237372626?text=Hello%20Aniket%20Sainik%20School%2C%20I%20would%20like%20information%20about%20Admissions%202026-27."
+    href="https://wa.me/918055832626?text=Hello%20Aniket%20Sainik%20School%2C%20I%20would%20like%20information%20about%20Admissions%202026-27."
     target="_blank"
     rel="noopener noreferrer"
     class="fixed bottom-20 md:bottom-5 left-4 z-40 inline-flex items-center gap-2 bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs px-3.5 py-2.5 rounded-full shadow-lg transition-colors"
@@ -1201,14 +1207,19 @@
     <span class="hidden sm:inline">WhatsApp</span>
   </a>
 
-  <!-- Lightbox Modal for Gallery & Posters -->
-  <div id="lightbox" class="fixed inset-0 z-50 hidden bg-black/85 flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-label="Image preview">
+  <!-- Lightbox Modal for Gallery, Notices & Posters -->
+  <div id="lightbox" class="fixed inset-0 z-50 hidden bg-black/90 flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-label="Image preview">
     <div class="relative max-w-3xl w-full bg-slate-900 rounded-xl overflow-hidden shadow-2xl border border-slate-700">
-      <button id="lightboxClose" type="button" class="absolute top-3 right-3 w-9 h-9 rounded-full bg-black/60 hover:bg-black text-white flex items-center justify-center text-lg" aria-label="Close preview">
-        ✕
-      </button>
+      <div class="flex items-center justify-between px-4 py-2.5 bg-slate-950 border-b border-slate-800">
+        <button id="lightboxBackBtn" type="button" class="inline-flex items-center gap-1 px-3 py-1 rounded-lg bg-sky-900 hover:bg-sky-800 text-amber-300 text-xs font-bold cursor-pointer">
+          ← Back
+        </button>
+        <div id="lightboxCaption" class="text-xs sm:text-sm text-amber-300 font-medium truncate px-2"></div>
+        <button id="lightboxClose" type="button" class="w-8 h-8 rounded-full bg-slate-800 hover:bg-slate-700 text-white flex items-center justify-center text-sm cursor-pointer" aria-label="Close preview">
+          ✕
+        </button>
+      </div>
       <img id="lightboxImg" src="" alt="" class="w-full max-h-[75vh] object-contain bg-black" />
-      <div id="lightboxCaption" class="px-4 py-3 text-center text-sm text-amber-300 font-medium"></div>
     </div>
   </div>
 
@@ -1303,7 +1314,81 @@
       facultyExtras.forEach((el) => el.classList.toggle('hidden', !facultyExpanded));
       toggleFacultyBtn.textContent = facultyExpanded
         ? 'Show Fewer Faculty ↑'
-        : 'View All 21 Faculty Members ↓';
+        : 'View All 18 Faculty Members ↓';
+    });
+
+    // Language Switcher (English / Marathi sub-text with English headings)
+    const langSelect = document.getElementById('langSelect');
+    const mrNodes = document.querySelectorAll('[data-mr]');
+    mrNodes.forEach((el) => {
+      el.dataset.en = el.innerHTML;
+    });
+    function applyLanguage(lang) {
+      mrNodes.forEach((el) => {
+        if (lang === 'mr') {
+          el.textContent = el.dataset.mr;
+        } else {
+          el.innerHTML = el.dataset.en;
+        }
+      });
+      langSelect.value = lang;
+      localStorage.setItem('ass_lang', lang);
+    }
+    const savedLang = localStorage.getItem('ass_lang');
+    if (savedLang === 'mr') applyLanguage('mr');
+    langSelect.addEventListener('change', () => applyLanguage(langSelect.value));
+
+    // In-App Back Button + Mobile Hardware Back Navigation
+    const inAppBackBtn = document.getElementById('inAppBackBtn');
+    const sectionHistory = ['#home'];
+
+    function scrollToSection(hash) {
+      const target = document.querySelector(hash);
+      if (target) {
+        target.scrollIntoView({ behavior: 'smooth' });
+      } else {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+    }
+
+    function updateBackBtnVisibility() {
+      if (sectionHistory.length > 1 || window.scrollY > 260) {
+        inAppBackBtn.classList.remove('hidden');
+        inAppBackBtn.classList.add('inline-flex');
+      } else {
+        inAppBackBtn.classList.add('hidden');
+        inAppBackBtn.classList.remove('inline-flex');
+      }
+    }
+
+    if (!history.state || !history.state.section) {
+      history.replaceState({ section: '#home' }, '', '#home');
+    }
+
+    document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
+      anchor.addEventListener('click', (e) => {
+        const hash = anchor.getAttribute('href');
+        if (!hash || hash === '#') return;
+        e.preventDefault();
+        if (sectionHistory[sectionHistory.length - 1] !== hash) {
+          sectionHistory.push(hash);
+          history.pushState({ section: hash }, '', hash);
+        }
+        scrollToSection(hash);
+        updateBackBtnVisibility();
+      });
+    });
+
+    inAppBackBtn.addEventListener('click', () => {
+      if (!lightbox.classList.contains('hidden')) {
+        closeLightbox(true);
+        return;
+      }
+      if (sectionHistory.length > 1) {
+        history.back();
+      } else {
+        scrollToSection('#home');
+      }
     });
 
     // Scroll-to-top button
@@ -1314,36 +1399,70 @@
       } else {
         scrollTopBtn.classList.add('hidden');
       }
+      updateBackBtnVisibility();
     });
     scrollTopBtn.addEventListener('click', () => {
       window.scrollTo({ top: 0, behavior: 'smooth' });
     });
 
-    // Gallery lightbox
+    // Gallery & Notice Circular Lightbox
     const lightbox = document.getElementById('lightbox');
     const lightboxImg = document.getElementById('lightboxImg');
     const lightboxCaption = document.getElementById('lightboxCaption');
     const lightboxClose = document.getElementById('lightboxClose');
+    const lightboxBackBtn = document.getElementById('lightboxBackBtn');
+
+    function openLightbox(src, alt, caption) {
+      lightboxImg.src = src;
+      lightboxImg.alt = alt || caption || 'Preview';
+      lightboxCaption.textContent = caption || alt || '';
+      lightbox.classList.remove('hidden');
+      history.pushState({ modal: true }, '');
+    }
+
+    function closeLightbox(fromButton) {
+      if (lightbox.classList.contains('hidden')) return;
+      lightbox.classList.add('hidden');
+      if (fromButton && history.state && history.state.modal) {
+        history.back();
+      }
+    }
 
     document.querySelectorAll('.gallery-item').forEach((btn) => {
       btn.addEventListener('click', () => {
         const img = btn.querySelector('img');
-        lightboxImg.src = img.src;
-        lightboxImg.alt = img.alt;
-        lightboxCaption.textContent = btn.dataset.caption || img.alt;
-        lightbox.classList.remove('hidden');
+        openLightbox(img.src, img.alt, btn.dataset.caption || img.alt);
       });
     });
 
-    const closeLightbox = () => lightbox.classList.add('hidden');
-    lightboxClose.addEventListener('click', closeLightbox);
+    document.querySelectorAll('.lightbox-trigger').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        openLightbox(btn.dataset.src, btn.dataset.caption, btn.dataset.caption);
+      });
+    });
+
+    lightboxClose.addEventListener('click', () => closeLightbox(true));
+    lightboxBackBtn.addEventListener('click', () => closeLightbox(true));
     lightbox.addEventListener('click', (e) => {
-      if (e.target === lightbox) closeLightbox();
+      if (e.target === lightbox) closeLightbox(true);
     });
     document.addEventListener('keydown', (e) => {
       if (e.key === 'Escape' && !lightbox.classList.contains('hidden')) {
-        closeLightbox();
+        closeLightbox(true);
       }
+    });
+
+    window.addEventListener('popstate', (e) => {
+      if (!lightbox.classList.contains('hidden')) {
+        lightbox.classList.add('hidden');
+        return;
+      }
+      if (sectionHistory.length > 1) {
+        sectionHistory.pop();
+      }
+      const targetHash = (e.state && e.state.section) ? e.state.section : '#home';
+      scrollToSection(targetHash);
+      updateBackBtnVisibility();
     });
 
     // Register PWA Service Worker & Chrome Install Banner
