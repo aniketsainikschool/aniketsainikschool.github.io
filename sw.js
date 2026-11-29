@@ -1,4 +1,4 @@
-const CACHE_NAME = 'aniket-sainik-v5';
+const CACHE_NAME = 'aniket-sainik-v6';
 const APP_SHELL = [
   './',
   './index.html',

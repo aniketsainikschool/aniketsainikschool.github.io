@@ -48,27 +48,33 @@
       <p class="text-xs text-slate-200">Sakharkherda, Sindkhed Raja, Buldhana</p>
     </div>
 
-    <div class="px-6 py-7 space-y-4">
-      <div class="inline-block bg-red-600 text-white text-xs font-bold px-4 py-1 rounded-full">
-        OFFICIAL SCHOOL APP • ANDROID &amp; IPHONE
+    <div class="px-6 py-6 space-y-4">
+      <div class="flex flex-wrap justify-center gap-1.5">
+        <span class="inline-block bg-red-600 text-white text-[11px] font-bold px-3.5 py-1 rounded-full">
+          OFFICIAL SCHOOL APP • ANDROID &amp; IPHONE
+        </span>
+        <span class="inline-block bg-emerald-700 text-white text-[11px] font-bold px-3.5 py-1 rounded-full">
+          ADMISSIONS 2026–27 OPEN (NURSERY – CLASS X)
+        </span>
       </div>
       <h2 class="text-lg font-bold text-sky-950">Scan to Install Our School App</h2>
 
       <div class="inline-block p-3 rounded-2xl border-2 border-sky-900 bg-white shadow-inner">
-        <div id="posterQrBox" class="w-[260px] h-[260px] flex items-center justify-center"></div>
+        <div id="posterQrBox" class="w-[250px] h-[250px] flex items-center justify-center"></div>
       </div>
 
       <p class="text-xs text-slate-600 leading-relaxed">
-        Scan with your phone camera or Google Lens to add the Aniket Sainik School app directly to your home screen — safe, fast, and no Play Store needed.
+        Scan with your phone camera or Google Lens to add the Aniket Sainik School app to your home screen — safe, fast, and no Play Store needed.
       </p>
 
-      <div class="text-[11px] font-mono text-sky-900 bg-slate-100 rounded-lg py-2 px-3 break-all">
+      <div class="text-[11px] font-mono text-sky-900 bg-slate-100 rounded-lg py-1.5 px-3 break-all">
         https://aniketsainikschool.github.io/app.html
       </div>
     </div>
 
-    <div class="bg-amber-400 text-slate-950 py-3 px-4 text-xs font-bold">
-      Decorum • Discipline • Development &nbsp;|&nbsp; 📞 +91-8237372626
+    <div class="bg-amber-400 text-slate-950 py-3 px-4 text-[11px] sm:text-xs font-bold space-y-0.5">
+      <div>Decorum • Discipline • Development</div>
+      <div>Call: +91-8237372626 / 9623361291 &nbsp;|&nbsp; WhatsApp: 8055832626</div>
     </div>
   </div>
 
@@ -79,18 +85,18 @@
     if (window.QRCode) {
       new QRCode(qrBox, {
         text: TARGET_URL,
-        width: 260,
-        height: 260,
+        width: 250,
+        height: 250,
         colorDark: '#0c2340',
         colorLight: '#ffffff',
         correctLevel: QRCode.CorrectLevel.H
       });
     } else {
       const img = document.createElement('img');
-      img.src = 'https://api.qrserver.com/v1/create-qr-code/?size=260x260&color=0c2340&data=' + encodeURIComponent(TARGET_URL);
+      img.src = 'https://api.qrserver.com/v1/create-qr-code/?size=250x250&color=0c2340&data=' + encodeURIComponent(TARGET_URL);
       img.alt = 'QR Code to download Aniket Sainik School App';
-      img.width = 260;
-      img.height = 260;
+      img.width = 250;
+      img.height = 250;
       qrBox.appendChild(img);
     }
 
